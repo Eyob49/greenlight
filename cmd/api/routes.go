@@ -9,6 +9,11 @@ import (
 func (app *application) routes() *httprouter.Router {
 	router := httprouter.New()
 
+	// Enable the redirection of requests with a trailing slash to the same URL.
+	router.RedirectTrailingSlash = true
+	// Enable the redirection of requests with a fixed path to the same URL.
+	router.RedirectFixedPath = true
+
 	router.HandlerFunc(http.MethodGet, "/v1/healthcheck", app.healthcheckHandler)
 	router.HandlerFunc(http.MethodPost, "/v1/movies", app.createMovieHandler)
 	router.HandlerFunc(http.MethodGet, "/v1/movies/:id", app.showMovieHandler)
